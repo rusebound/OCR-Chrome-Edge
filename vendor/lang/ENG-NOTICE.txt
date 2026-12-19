@@ -1,0 +1,5 @@
+English OCR model: eng.traineddata.gz
+Source package: @tesseract.js-data/eng@1.0.0, 4.0.0_best_int
+Upstream: https://github.com/naptha/tessdata and https://github.com/tesseract-ocr/tessdata_best
+Model SHA-256: 45B4CB346724AC1774F1C36F42F182B887BCDB28EBE63E6FFF90AC41F3FCFF91
+Model data is distributed under Apache-2.0; see ../TESSERACT_CORE_LICENSE.txt. The npm wrapper metadata declares MIT; wrapper code is not included. Model bytes copied unchanged from the existing local package. No network model loading is required.

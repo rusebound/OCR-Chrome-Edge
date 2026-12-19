@@ -7,6 +7,7 @@
   globalThis.__OCR_EXT_INSTALLED__ = true;
   let root = null;
   let statusCard = null;
+  let busy = false;
 
   function removeOverlay() {
     root?.remove();
@@ -46,7 +47,7 @@
     return success;
   }
 
-  function showResult(text, wasCopied) {
+  function showResult(text, wasCopied, layout) {
     statusCard?.remove();
     const wrapper = document.createElement("div");
     statusCard = wrapper;
@@ -87,13 +88,28 @@
     settingsButton.style.background = "#354862";
     const closeButton = button("Kapat", () => wrapper.remove());
     closeButton.style.background = "#354862";
+    if (layout?.tsv) {
+      let isTable=false, plain=text, table=layout.tsv;
+      const toggle=button("Tablo (TSV)",()=>{
+        if(isTable){table=editor.value;editor.value=plain;}
+        else{plain=editor.value;editor.value=table;}
+        isTable=!isTable;
+        toggle.textContent=isTable?"Düz metin":"Tablo (TSV)";
+        heading.textContent=isTable?"OCR — Tablo: "+layout.rows+" × "+layout.cols+"; "+(layout.spans?.length||0)+" birleşim":"OCR — Metin hazır";
+        editor.style.fontFamily=isTable?"Consolas,monospace":"Segoe UI,sans-serif";
+      });
+      toggle.title="Sekmeyle ayrılmış, düzenlenebilir tablo. Birleşik hücre değeri sol üstte; devam hücreleri boş.";
+      toggle.dataset.ocrSpans=JSON.stringify(layout.spans||[]);
+      toggle.dataset.ocrShape=JSON.stringify([layout.rows,layout.cols]);
+      tools.style.flexWrap="wrap";tools.append(toggle);
+    }
     tools.append(copyButton,settingsButton,closeButton);
     wrapper.append(heading,editor,tools);
     document.documentElement.append(wrapper);
   }
 
   function begin() {
-    if (root) return;
+    if (root || busy) return;
     statusCard?.remove();
     document.getElementById("__ocr_extension_status__")?.remove();
     const overlay = document.createElement("div");
@@ -116,8 +132,10 @@
     const viewHeight = window.innerHeight;
 
     function draw(x,y) {
-      const left = Math.max(0,Math.min(start.x,x));
-      const top = Math.max(0,Math.min(start.y,y));
+      x = Math.max(0, Math.min(viewWidth,x));
+      y = Math.max(0, Math.min(viewHeight,y));
+      const left = Math.min(start.x,x);
+      const top = Math.min(start.y,y);
       const width = Math.abs(start.x-x);
       const height = Math.abs(start.y-y);
       Object.assign(outline.style, {
@@ -126,9 +144,9 @@
       current = {x:left,y:top,width,height};
     }
     overlay.addEventListener("pointerdown", event => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || start) return;
       event.preventDefault(); event.stopPropagation();
-      start = {x:event.clientX,y:event.clientY};
+      start = {x:Math.max(0,Math.min(viewWidth,event.clientX)),y:Math.max(0,Math.min(viewHeight,event.clientY))};
       overlay.setPointerCapture(event.pointerId);
       draw(event.clientX,event.clientY);
     },true);
@@ -136,6 +154,7 @@
       if (!start) return;
       draw(event.clientX,event.clientY);
     });
+    overlay.addEventListener("pointercancel",()=>{start=null;removeOverlay();});
     overlay.addEventListener("pointerup",event=>{
       if (!start) return;
       draw(event.clientX,event.clientY);
@@ -147,12 +166,16 @@
         showToast("Seçilen alan çok küçük; tekrar deneyin.");
         return;
       }
-      // Wait for browser to repaint before capture.
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        showToast("OCR: Türkçe metin tanınıyor…");
-        chrome.runtime.sendMessage({
-          type:"OCR_CAPTURE",rect,viewport:{width:viewWidth,height:viewHeight}
-        }).catch(error=>showToast("OCR başlatılamadı: "+String(error)));
+      // Keep the page free of OCR UI until the screenshot is taken.
+      busy = true;
+      requestAnimationFrame(() => requestAnimationFrame(async () => {
+        try {
+          if (window.innerWidth !== viewWidth || window.innerHeight !== viewHeight) throw new Error("Sayfa boyutu değişti; yeniden alan seçin.");
+          const response = await chrome.runtime.sendMessage({
+            type:"OCR_CAPTURE",rect,viewport:{width:viewWidth,height:viewHeight}
+          });
+          if (!response?.accepted) throw new Error("OCR isteği kabul edilmedi.");
+        } catch(error) { busy=false; showToast("OCR başlatılamadı: "+String(error)); }
       }));
     });
     function cancel(event) {
@@ -175,13 +198,15 @@
   chrome.runtime.onMessage.addListener(message=>{
     if (!message) return;
     if (message.type === "OCR_FINISHED") {
+      busy = false;
       const copied = message.copied || tryCopy(message.text);
       document.getElementById("__ocr_extension_status__")?.remove();
-      showResult(message.text,copied);
+      showResult(message.text,copied,message.layout);
     } else if (message.type === "OCR_FAILED") {
+      busy = false;
       showToast("OCR hatası: " + (message.error || "Bilinmeyen hata"));
     } else if (message.type === "OCR_PROGRESS") {
-      // Do not constantly recreate the visual result window.
+      if (busy && Number.isFinite(message.percent)) showToast(message.percent === 0 ? "OCR: Türkçe metin tanınıyor…" : "OCR: %" + message.percent);
     }
   });
 

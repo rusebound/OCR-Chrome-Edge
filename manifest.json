@@ -3,7 +3,7 @@
   "name": "OCR",
   "short_name": "OCR",
   "description": "Türkçe OCR: Chrome ve Edge sitelerinde alan seç, metni çevrimdışı tanı ve panoya kopyala.",
-  "version": "1.2.0",
+  "version": "1.2.7",
   "minimum_chrome_version": "116",
   "permissions": [
     "activeTab",

@@ -1,83 +1,67 @@
-<!-- TARAYICIDA_CEVRIMDISI_SURUM -->
-**[KURULUMSUZ WEB UYGULAMASINI AÃ‡](https://rusebound.github.io/OCR-Chrome-Edge/)** â€” DosyanÄ±zÄ± sunucuya yÃ¼klemeden tarayÄ±cÄ±nÄ±zda kullanÄ±n. YÃ¶netici yetkisi veya EXE kurulumu gerekmez; kurumunuzun tarayÄ±cÄ± ve aÄŸ politikalarÄ± yine de geÃ§erlidir.
+# OCR — Chrome ve Edge için Akıllı Metin Tanıma
 
-**Ã–nemli:** Web sÃ¼rÃ¼mÃ¼nÃ¼n Ã¶zellikleri Windows masaÃ¼stÃ¼ motoruyla birebir aynÄ± deÄŸildir. [Gizlilik ve teknik sÄ±nÄ±rlar](docs/GIZLILIK_VE_SINIRLAR.md) Â· [Denetlenebilir web kaynak kodu](web-src/).
-<!-- /TARAYICIDA_CEVRIMDISI_SURUM -->
+**Yayıncı: Demirhan ÖZDEMİR** · **Güncel sürüm: v1.2.7 (önizleme)** · **Türkçe arayüz**
 
-# OCR — Chrome ve Edge için Türkçe Metin Tanıma
+Ekranınızdaki yazıları yeniden yazmak zorunda kalmayın. Web sayfasında bir alan seçin; OCR, görüntüdeki Türkçe ve İngilizce metinleri cihazınızda tanıyarak düzenlenebilir ve kopyalanabilir metne dönüştürür. Algılanan tablolarda satır ve sütunları koruyan TSV çıktısı da sunar.
 
-**Yayıncı: DEMİRHAN ÖZDEMİR** · **Arayüz ve belgeler: Türkçe** · **Sürüm: 1.2.0** · **Platform: Google Chrome / Microsoft Edge**
+**[⬇ OCR-Chrome-Edge.zip — Güncel sürümü indir](https://github.com/rusebound/OCR-Chrome-Edge/releases/download/v1.2.7/OCR-Chrome-Edge.zip)** · [Sürüm notları](https://github.com/rusebound/OCR-Chrome-Edge/releases/tag/v1.2.7)
 
-![Türkçe](https://img.shields.io/badge/Dil-Türkçe-blue) ![Çevrimdışı OCR](https://img.shields.io/badge/OCR-Çevrimdışı-informational) ![Durum](https://img.shields.io/badge/Yayın-Önizleme-orange)
+[Kurulumsuz web uygulaması](https://rusebound.github.io/OCR-Chrome-Edge/) ayrı bir üründür; bu eklentinin tüm yeni özelliklerini içermeyebilir.
 
-Web sayfalarında seçtiğiniz alanın içindeki **Türkçe yazıları tanıyıp kopyalanabilir metne dönüştüren** tarayıcı eklentisi. Resimdeki metni elle yeniden yazmak yerine alan seçerek sonuç almayı hedefler.
+## Neden OCR?
 
-**[⬇ OCR 1.2.0 — GitHub'dan İndir](https://github.com/rusebound/OCR-Chrome-Edge/releases/tag/v1.2.0)**
+- **Çevrimdışı tanıma:** Türkçe ve İngilizce dil modelleri, Tesseract.js ve WebAssembly pakete dahildir. Tanıma için bulut servisi, API anahtarı, Python veya ücretli abonelik gerekmez.
+- **Zaman kazandırır:** Görsel üzerindeki kopyalanamayan yazıları fareyle seçerek metne dönüştürür.
+- **Akıllı görüntü iyileştirme:** Adaptif kontrast, gri tonlama, Otsu ve Sauvola eşikleme, ölçekleme, ters polarite, keskinleştirme, eğim düzeltme ve gürültü azaltma seçeneklerini gerektiğinde değerlendirir.
+- **Türkçe ve İngilizce:** Otomatik dil yönlendirme ve alternatif OCR sonuçlarının karşılaştırılması; Türkçe karakterleri, sayıları, tarihleri ve noktalama işaretlerini korumaya yönelik kontroller.
+- **Tablo modu:** Çizgili veya hizalı çizgisiz tablolarda metin kutuları, satırlar, sütunlar, boş hücreler ve uygun birleşik hücre geometrisi algılanabilir. Düzenlenebilir TSV çıktısı Excel'e yapıştırılabilir.
+- **Yerel görsel doğrulama:** Düşük güvenli sonuçlarda farklı görüntü dönüşümleri aynı yerel sinir ağıyla tekrar okunur. Sonuçlar uyuşmadığında önceki çıktı korunabilir; üretken dil modeliyle okunamayan yazılar uydurulmaz.
+- **Sade kullanım:** Tek kısayol, fareyle alan seçimi, düzenlenebilir sonuç ve pano.
 
-## Ne işe yarar, kime fayda sağlar?
+## Kurulum — Chrome ve Microsoft Edge
 
-| Kullanım | Sağladığı fayda |
-|---|---|
-| Web sayfasındaki metin içeren görseller | Metni elle yazmak yerine seçip kopyalamak |
-| Kopyalanamayan görsel yazılar | Kopyalanabilir Türkçe metin üretmek |
-| Ekrandaki alıntı veya notlar | Seçilen bölümü alıp notlara aktarmak |
-| Uzun Türkçe ifadeler | Yazım süresini azaltmak; sonradan kontrol ederek kullanmak |
+1. [OCR-Chrome-Edge.zip](https://github.com/rusebound/OCR-Chrome-Edge/releases/download/v1.2.7/OCR-Chrome-Edge.zip) dosyasını indirin ve ZIP'i bir klasöre çıkarın.
+2. Chrome'da `chrome://extensions`, Edge'de `edge://extensions` adresini açın.
+3. **Geliştirici modu**nu etkinleştirin.
+4. **Paketlenmemiş öğe yükle** veya **Açılmışı yükle** seçeneğini seçin.
+5. Çıkardığınız, içinde `manifest.json` bulunan **OCR** klasörünü gösterin.
+6. İsterseniz eklenti simgesini araç çubuğuna sabitleyin.
 
-### Öne çıkan özellikler
+Chrome 116 veya üzerini temel alan Manifest V3 paketidir. Kurum politikaları paketlenmemiş eklenti yüklemeyi engelleyebilir. Bu dağıtım mağaza kurulumu değildir. Önceki sürümü kaldırmadan ayrı klasörde deneyebilirsiniz.
 
-- **Türkçe odaklı:** Paketlenmiş Tesseract Türkçe dil modeliyle metin tanıma.
-- **Alan seçme:** Görünen web sekmesinde fareyle bir dikdörtgen çizme.
-- **Tek kısayolla başlatma:** Varsayılan `Alt+Shift+O`; tarayıcı ayarlarından değiştirilebilir.
-- **Metni kopyalama:** Tanınan metni inceleyerek veya düzelterek kullanma.
-- **Çevrimdışı tanıma:** Tesseract.js, WebAssembly ve Türkçe dil paketi arşivde bulunur.
-- **İki tarayıcı:** Chrome ve Edge için aynı eklenti dosyaları kullanılabilir.
+## Kullanım
 
-## 1 dakikada kurulum
+1. Metin veya tablo bulunan normal bir web sayfasını açın.
+2. **Alt+Shift+O** tuşlarına basın veya OCR simgesine tıklayın.
+3. Fareyle okumak istediğiniz görünür alanın çevresini çizin.
+4. Sonuç penceresindeki metni kontrol edin ve gerekirse düzenleyin.
+5. **Kopyala** düğmesiyle metni panoya alın; istediğiniz uygulamaya **Ctrl+V** ile yapıştırın.
 
-1. **[Releases](https://github.com/rusebound/OCR-Chrome-Edge/releases/tag/v1.2.0)** sayfasından `Chrome-OCR.zip`, `Edge-OCR.zip` veya `OCR-Chrome-Edge.zip` dosyalarından **yalnızca birini** indirin. Üçünün içeriği aynıdır.
-2. ZIP dosyasını bir klasöre çıkarın. İçinde `manifest.json` bulunan **OCR** klasörünü bulun.
-3. Chrome'da `chrome://extensions`; Edge'de `edge://extensions` adresini açın.
-4. **Geliştirici modu**nu etkinleştirip **Paketlenmemiş öğe yükle / Açılmışı yükle** seçeneğiyle **OCR** klasörünü yükleyin.
-5. Eklentinin istediği site izinlerini dikkatle gözden geçirin.
-
-## Günlük kullanım
-
-1. Metin bulunan web sayfasını açın.
-2. **Alt+Shift+O** tuşlarına basın veya OCR eklenti simgesini tıklayın.
-3. Fareyle okunmasını istediğiniz alanı seçin.
-4. Tanınan Türkçe metni kontrol edin; gerekirse düzeltin.
-5. Metni kopyalayıp istediğiniz yere **Ctrl+V** ile yapıştırın.
+**Tablo kullanımı:** Yapı algılandığında **Tablo (TSV)** düğmesini seçin. Düzenlenebilir sonucu kopyalayıp Excel'e yapıştırın. Birleşik hücrelerin değeri sol üstte, devam hücreleri boş olarak aktarılır. TSV, Excel'in gerçek birleştirme/biçim özelliklerini taşımaz; Excel sayı ve tarihleri otomatik dönüştürebilir.
 
 **Kısayol değiştirme:** Chrome `chrome://extensions/shortcuts`; Edge `edge://extensions/shortcuts`.
 
-## Sık sorulan sorular
+## Gizlilik ve sınırlar
 
-**Windows masaüstündeki bütün uygulamaları tarayabilir mi?** Hayır. Bu bir **tarayıcı eklentisidir**; diğer Windows pencerelerini veya tüm ekranı okuyamaz. Web sayfasındaki görünür sekme alanıyla sınırlıdır.
+OCR işlemi tarayıcı içinde yerel olarak gerçekleştirilir; harici OCR veya üretken yapay zekâ servisi kullanılmaz. Eklenti `activeTab`, `scripting`, `offscreen`, `clipboardWrite` ve `<all_urls>` izinlerini kullanır. Geniş site iznini gözden geçirin. Bağımsız kapsamlı güvenlik sertifikasyonu yapılmamıştır.
 
-**Bütün sitelerde çalışır mı?** Normal HTTP/HTTPS sayfaları için geniş site izni istenir, ancak tarayıcı özel sayfaları (`chrome://`, `edge://`), mağazalar ve bazı korumalı görüntüleyiciler erişilemez. `file://` ve gizli pencereler ek izin gerektirebilir.
+- Yalnızca seçilen görünür tarayıcı sekmesi alanı okunur; tüm Windows masaüstü veya diğer uygulamalar taranamaz.
+- Tarayıcı özel sayfaları, mağazalar ve bazı korumalı görüntüleyiciler erişilemeyebilir. Yerel dosyalar ve gizli sekmeler ek izin gerektirebilir.
+- Çok küçük yazı, yoğun gürültü, eğik metin ve karmaşık belge düzeninde hatalar olabilir. Kritik rakam, tutar ve tarihleri kaynakla karşılaştırın.
+- v1.2.7 önizleme sürümüdür. Yerel gerçek Chromium karşılaştırmaları tamamlanmıştır; tüm gerçek belgeler ve Chrome/Edge dağıtımları için kusursuzluk garantisi verilmez. Önceki sürümler korunmuştur.
 
-**İnternet bağlantısı gerekiyor mu?** OCR modelleri pakete dahildir; metin tanıma internet hizmetine bağımlı değildir.
+## Teknik bilgiler
 
-**Metni her zaman hatasız tanır mı?** Hayır. Küçük yazı, düşük çözünürlük, eğik metin ve karmaşık arka plan doğruluğu düşürebilir. Özellikle tarih, sayı ve özel isimleri kontrol edin.
+JavaScript · Manifest V3 · Tesseract.js · WebAssembly · yerel Türkçe ve İngilizce modeller · görüntü tabanlı OCR doğrulaması · TSV.
 
-## Güvenlik ve gizlilik
+Kurulum arşivi SHA-256: `DBE1E5ED873E68E82B3CF8F74DC2679F2719ECA777AD6F7A02E817DD420F534E`
 
-Uzantı manifestinde `activeTab`, `scripting`, `offscreen`, `clipboardWrite` ve `<all_urls>` izinleri yer alır. **Tüm sitelere erişim geniş bir yetkidir**; yalnızca güvenilir kodu yükleyin ve tarayıcıdan izinleri ihtiyaçlarınıza göre sınırlandırın. Kaynak JavaScript dosyaları bu depoda görülebilir. Bağımsız kapsamlı güvenlik/ağ trafiği sertifikasyonu yapılmamıştır.
+PowerShell doğrulaması: `Get-FileHash '.\OCR-Chrome-Edge.zip' -Algorithm SHA256`.
 
-## Geliştirici bilgileri ve indirme doğrulaması
+Üçüncü taraf bileşen ve model lisans bilgileri `vendor/` altında bulunur. Geliştirme test verileri ve özel test raporları dağıtım paketine dahil değildir.
 
-**Teknolojiler:** JavaScript, Manifest V3, Tesseract.js, WebAssembly, Türkçe `tur.traineddata`.
-
-Üç ZIP'in de SHA-256 değeri: `647297DAA9B158832AB8C849C33DA87E8706026C100BD4B4540E1DB8151994B8`.
-
-PowerShell ile: `Get-FileHash '.\OCR-Chrome-Edge.zip' -Algorithm SHA256`.
-
-**Yayın durumu:** Önizleme sürümü. GitHub yüklemesi ve dosya bütünlüğü doğrulandı; bağımsız uçtan uca tarayıcı ve güvenlik testleri yapılmadı. Üçüncü taraf bileşenlerin lisans metinleri paket içindedir.
-
-**Sorun bildirme:** [GitHub Issues](https://github.com/rusebound/OCR-Chrome-Edge/issues) — gizli veya kişisel verilerinizi paylaşmayın.
+**Sorun bildirme:** [GitHub Issues](https://github.com/rusebound/OCR-Chrome-Edge/issues). Kişisel veya gizli belgeleri paylaşmayın.
 
 ---
 
-**Yayıncı: DEMİRHAN ÖZDEMİR** · [GitHub profili](https://github.com/rusebound)
-
-**English (short summary):** Offline Turkish OCR extension for Chrome and Edge. Select a visible webpage region, recognize text locally and copy the result. This is not a system-wide screen capture tool.
+**Yayıncı: Demirhan ÖZDEMİR** · [GitHub profili](https://github.com/rusebound)
